@@ -1,0 +1,44 @@
+package views
+import (
+    "gotify/internal/spotify"
+    "fmt"
+)
+
+templ Grid(cards []spotify.Card, offset int) {
+    <section class="library" id="card-grid-container">
+        <div class="section-heading">
+            <div>
+                <h2>Tu biblioteca</h2>
+            </div>
+
+            <div class="pagination">
+                <button
+                    id="previousPage"
+                    aria-label="Página anterior"
+                    disabled?={offset == 0}
+                    hx-get={fmt.Sprintf("/grid/%d", -15)}
+                    hx-target="#card-grid-container"
+                    hx-swap="outerHTML"
+                >
+                    ←
+                </button>
+
+                <button
+                    id="nextPage"
+                    aria-label="Página siguiente"
+                    hx-get={fmt.Sprintf("/grid/%d", +15)}
+                    hx-target="#card-grid-container"
+                    hx-swap="outerHTML"
+                >
+                    →
+                </button>
+            </div>
+        </div>
+
+        <div class="card-grid">
+            for _, card := range cards {
+                @Card(card)
+            }
+        </div>
+    </section>
+}

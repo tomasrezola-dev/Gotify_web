@@ -1,0 +1,10 @@
+package views
+import "gotify/internal/spotify"
+templ Home(cards []spotify.Card) {
+    @Layout("Gotify") {
+        <main class="app">
+            @Header()
+            @Grid(cards, 0)
+        </main>
+    }
+}

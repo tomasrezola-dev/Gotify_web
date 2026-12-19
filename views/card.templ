@@ -1,0 +1,25 @@
+
+package views
+
+import "gotify/internal/spotify"
+import "strings"
+
+templ Card(card spotify.Card) {
+
+    {{resourceType := strings.Split(card.URI, ":")[1]}}
+
+    <article class="song-card" data-type={resourceType} data-id={card.ID}>
+        <div class="card-cover">
+            if card.ImageURL != "" {
+                <img src={ card.ImageURL } alt={ card.Name }/>
+            } else {
+                <div class="cover-placeholder">♫</div>
+            }
+        </div>
+
+        <div class="card-info">
+            <h3>{ card.Name }</h3>
+            <p>{ card.Description }</p>
+        </div>
+    </article>
+}

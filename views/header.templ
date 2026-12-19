@@ -1,0 +1,35 @@
+package views
+
+templ Header() {
+    <header class="header">
+        <div class="brand">
+            <h1>GOTIFY</h1>
+            <span class="brand-indicator"></span>
+        </div>
+
+        <div class="player-controls">
+            <button id="previousButton" aria-label="Anterior">
+                <i class="icon">⏮</i>
+            </button>
+
+            <button id="playPauseButton" class="play-button" aria-label="Reproducir">
+                <i class="icon">▶</i>
+            </button>
+
+            <button id="nextButton" aria-label="Siguiente">
+                <i class="icon">⏭</i>
+            </button>
+        </div>
+
+        <div class="volume-control">
+            <span>🔉</span>
+            <input
+                id="volumeControl"
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+            />
+        </div>
+    </header>
+}
