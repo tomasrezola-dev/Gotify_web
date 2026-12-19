@@ -1,0 +1,10 @@
+services:
+  webserver:
+    image: golang:latest
+    working_dir: /app
+    volumes:
+      - ./:/app
+    ports:
+      - "8080:8080"
+    command: go run ./cmd/server/main.go
+    env_file: .env
