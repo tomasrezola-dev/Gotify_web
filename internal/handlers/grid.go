@@ -48,5 +48,5 @@ func GridHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	views.SongGrid(songs, offset).Render(r.Context(), w)
+	views.Grid(songs, offset).Render(r.Context(), w)
 }

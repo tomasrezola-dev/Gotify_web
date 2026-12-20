@@ -15,11 +15,15 @@ func main() {
 		log.Printf("No se pudo cargar .env: %v", err)
 	}
 
-	staticDir := "./static"
-	fileServer := http.FileServer(http.Dir(staticDir))
-	port := ":8080"
+	http.Handle(
+		"/static/",
+		http.StripPrefix(
+			"/static/",
+			http.FileServer(http.Dir("static")),
+		),
+	)
 
-	http.Handle("/", fileServer)
+	port := ":8080"
 
 	http.HandleFunc("/", handlers.SpotifyLogin)
 	http.HandleFunc("/home", handlers.HomeHandler)
