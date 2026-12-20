@@ -4,7 +4,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
-	"gotify/internal/spotify"
+	"gotify_web/internal/spotify"
 	"log"
 	"net/http"
 )

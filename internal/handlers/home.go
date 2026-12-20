@@ -1,8 +1,8 @@
 package handlers
 
 import (
-	"gotify/internal/spotify"
-	"gotify/views"
+	"gotify_web/internal/spotify"
+	"gotify_web/views"
 	"net/http"
 )
 
