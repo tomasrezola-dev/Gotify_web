@@ -12,7 +12,13 @@ import (
 	"time"
 )
 
-const RedirectURI = "http://127.0.0.1:8080/auth/callback"
+func getRedirectURI() string {
+	uri := os.Getenv("SPOTIFY_REDIRECT_URI")
+	if uri == "" {
+		return "http://127.0.0.1:8080/auth/callback"
+	}
+	return uri
+}
 
 // usamos esta estructura para decodificar la respuesta
 // de Spotify cuando intercambiamos el codigo de autorizacion
@@ -36,7 +42,7 @@ func AuthorizationURL(state string) (string, error) {
 	params := url.Values{}
 	params.Set("client_id", clientID)
 	params.Set("response_type", "code")
-	params.Set("redirect_uri", RedirectURI)
+	params.Set("redirect_uri", getRedirectURI())
 	params.Set("scope", strings.Join([]string{
 		"playlist-read-private",
 		"streaming",
@@ -56,7 +62,7 @@ func ExchangeCode(code string) (*TokenResponse, error) {
 	data := url.Values{}
 	data.Set("grant_type", "authorization_code")
 	data.Set("code", code)
-	data.Set("redirect_uri", RedirectURI)
+	data.Set("redirect_uri", getRedirectURI())
 
 	req, err := http.NewRequest(
 		http.MethodPost,
